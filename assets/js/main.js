@@ -260,7 +260,13 @@ function openCity(evt, cityName) {
   for (i = 0; i < tablinks.length; i++) {
       tablinks[i].className = tablinks[i].className.replace(" active", "");
   }
-  document.getElementById(cityName).style.display = "block";
+  var targetTab = document.getElementById(cityName);
+  if (!targetTab || !targetTab.querySelector(".deal-card")) {
+    targetTab = document.getElementById("all");
+  }
+  if (targetTab) {
+    targetTab.style.display = "block";
+  }
   evt.currentTarget.className += " active";
 }
 
