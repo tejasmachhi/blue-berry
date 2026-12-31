@@ -1296,6 +1296,7 @@ button.banner-btn:hover {
 /* css for testimonials start */
 .section-testimonials {
   height: 250px;
+  margin-top: 80px;
 }
 
 .bg-testimonials {
