@@ -312,7 +312,9 @@ a.dropbtn {
   border-radius: 25px;
   border: 1px solid #6380d4;
   padding: 2px 6px;
-  overflow: hidden;
+  overflow: visible;
+  position: relative;
+  z-index: 1050;
   box-shadow: 0 2px 6px rgba(99, 128, 212, 0.08);
 }
 
