@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor List with Image Swap</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 800px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        .image-container {
+            flex: 1;
+            margin-right: 20px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .vendors {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vendors p {
+            background-color: #f0f0f0;
+            padding: 10px;
+            margin: 5px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .vendors p:hover {
+            background-color: #ddd;
+        }
+
+        .fade {
+            opacity: 1;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .fade-out {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Image Section -->
+        <div class="image-container">
+            <img id="vendor-image" src="assets/img/13.jpg" alt="Vendor" class="fade">
+            
+        </div>
+
+        <!-- Vendors List Section -->
+        <div class="vendors">
+            <p class="vendor" src="assets/img/vendor-4.jpg"  >Mira Fashion Pvt. Ltd.</p>
+            <p class="vendor" src="assets/img/vendor-3.jpg" >Eelna Fashion Pvt. Ltd.</p>
+            <p class="vendor"   src="assets/img/vendor-2.jpg" >  Mario Fashion Pvt. Ltd.</p>
+            <p class="vendor"  src="assets/img/vendor-1.jpg" >Maria Fashion Pvt. Ltd.</p>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.vendor').forEach(function(vendor) {
+            vendor.addEventListener('click', function() {
+                let newImageSrc = this.getAttribute('src');
+                let imageElement = document.getElementById('vendor-image');
+                
+                // Add fade-out class
+                imageElement.classList.add('fade-out');
+                
+                // Wait for animation to complete before changing image
+                setTimeout(function() {
+                    imageElement.src = newImageSrc;
+                    imageElement.classList.remove('fade-out');
+                }, 500); // Match the CSS transition duration
+            });
+        });
+    </script>
+</body>
+</html>
+

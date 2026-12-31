@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blue Berry</title>
+  <link rel="icon" type="image/x-icon" href="assets/img/loader.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Owl Carousel CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+  <!-- css for font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- css for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- css for bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+</head>
+
+<body>
+
+  <div id="scrollLoader" class="scroll-loader">
+    <div id="circle" class="circle">
+      <div class="circle-inner">
+        <div class="arrow-up"><span>↑</span></div> <!-- Upward-facing arrow -->
+      </div>
+    </div>
+  </div>
+  <!-- Zepto-Style Bottom Navigation Bar for Mobile -->
+  <div class="mobile-bottom-nav">
+    <a href="#" class="bottom-nav-item active">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="#mobileSearchModal" class="bottom-nav-item" data-bs-toggle="offcanvas"
+      data-bs-target="#mobileCategoriesOffcanvas">
+      <i class="fa-solid fa-grid-2"></i>
+      <i class="fa-solid fa-shapes"></i>
+      <span>Categories</span>
+    </a>
+    <a href="#" class="bottom-nav-item">
+      <i class="fa-regular fa-heart"></i>
+      <span class="badge-count">3</span>
+      <span>Wishlist</span>
+    </a>
+    <a href="#" class="bottom-nav-item">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <span class="badge-count">4</span>
+      <span>Cart</span>
+    </a>
+    <a href="#" class="bottom-nav-item">
+      <i class="fa-regular fa-user"></i>
+      <span>Account</span>
+    </a>
+  </div>
+
+  <!-- Mobile Categories Drawer / Offcanvas -->
+  <div class="offcanvas offcanvas-start mobile-offcanvas" tabindex="-1" id="mobileCategoriesOffcanvas"
+    aria-labelledby="mobileCategoriesLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="mobileCategoriesLabel"><img src="assets/img/logo.png" alt="logo-img" height="32">
+      </h5>
+      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="mobile-location-select mb-3">
+        <label><i class="fa-solid fa-location-dot"></i> Delivery Location:</label>
+        <select class="form-select mt-1" aria-label="Location Select">
+          <option selected>Surat</option>
+          <option value="1">Delhi</option>
+          <option value="2">Rajkot</option>
+          <option value="3">Udaipur</option>
+        </select>
+      </div>
+      <div class="mobile-menu-list">
+        <h6>Menu</h6>
+        <ul>
+          <li><a href="#"><i class="fa-solid fa-house me-2"></i> Home</a></li>
+          <li><a href="#"><i class="fa-solid fa-box-open me-2"></i> Products</a></li>
+          <li><a href="#"><i class="fa-solid fa-file me-2"></i> Pages</a></li>
+          <li><a href="#"><i class="fa-solid fa-newspaper me-2"></i> Blogs</a></li>
+          <li><a href="#"><i class="fa-solid fa-tags me-2"></i> Offers</a></li>
+        </ul>
+        <hr>
+        <h6>Product Categories</h6>
+        <div class="accordion" id="mobileCatAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#collapseOne">
+                Vegetables & Fruits
+              </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#mobileCatAccordion">
+              <div class="accordion-body">
+                <ul>
+                  <li><a href="#">Fresh Vegetables</a></li>
+                  <li><a href="#">Organic Fruits</a></li>
+                  <li><a href="#">Exotic Herbs & Sprouts</a></li>
+                  <li><a href="#">Seasonal Special</a></li>
+                  <li><a href="#">Cuts & Peeled Veggies</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingTwo">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#collapseTwo">
+                Dairy & Bakery
+              </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#mobileCatAccordion">
+              <div class="accordion-body">
+                <ul>
+                  <li><a href="#">Fresh Milk & Butter</a></li>
+                  <li><a href="#">Artisanal Cheese & Paneer</a></li>
+                  <li><a href="#">Freshly Baked Bread</a></li>
+                  <li><a href="#">Yogurt & Flavored Milk</a></li>
+                  <li><a href="#">Egg & Dairy Desserts</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingThree">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#collapseThree">
+                Snacks & Beverages
+              </button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#mobileCatAccordion">
+              <div class="accordion-body">
+                <ul>
+                  <li><a href="#">Cold Drinks & Juices</a></li>
+                  <li><a href="#">Chips, Namkeen & Biscuits</a></li>
+                  <li><a href="#">Chocolates & Candies</a></li>
+                  <li><a href="#">Tea & Premium Coffee</a></li>
+                  <li><a href="#">Energy Drinks & Soda</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- header section starts -->
+
+  <header class="header">
+
+    <div class="header-top ">
+
+      <div class="tag-line">
+        <a href="#">Flat 50% Off On Grocery Shop.</a>
+      </div>
+
+      <div class="top-header-links">
+        <li class="top-links"><a href="#">Help ?</a> </li>
+        <li class="top-links"> <a href="#">Track Order</a></li>
+        <li class="Topdropdown">
+          <a href="#" class="dropbtn">language <i class="fa-solid fa-angle-down"></i></a>
+          <div class="dropdown-content">
+            <a href="#">English</a>
+            <a href="#">Hindi</a>
+            <a href="#">Gujarati</a>
+          </div>
+        </li>
+
+        <li class="Topdropdown">
+          <a href="#" class="dropbtn">Currency <i class="fa-solid fa-angle-down"></i></a>
+          <div class="dropdown-content cr">
+            <a href="#">USD</a>
+            <a href="#">EUR</a>
+
+          </div>
+        </li>
+      </div>
+
+    </div>
+
+
+    <div class="container">
+
+      <div class="mid-header">
+
+        <button class="mobile-toggle-btn d-lg-none" type="button" data-bs-toggle="offcanvas"
+          data-bs-target="#mobileCategoriesOffcanvas">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="mid-logo"><img src="assets/img/logo.png" alt="logo-img"></div>
+
+        <div class="search-bar-mid">
+
+          <div class="dropdown">
+            <button class=" drp-btn   btn btn-secondary dropdown-toggle " type="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Vegetables
+            </button>
+            <ul class="dropdown-menu ">
+              <li><a class="dropdown-item" href="#">Vegetables</a></li>
+              <li><a class="dropdown-item" href="#">Colddrinks</a></li>
+              <li><a class="dropdown-item" href="#">Fruits</a></li>
+              <li><a class="dropdown-item" href="#">Bakery</a></li>
+            </ul>
+          </div>
+
+          <div class="search-bar">
+            <input id="searchQueryInput" type="text" name="searchQueryInput" placeholder="Search Products..." value />
+            <button id="searchQuerySubmit" type="submit" name="searchQuerySubmit">
+              <svg style="width:24px;height:24px" viewBox="0 0 24 24">
+                <path fill="#666666"
+                  d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z" />
+              </svg>
+            </button>
+          </div>
+
+        </div>
+
+        <div class="mid-header-btns">
+
+          <div class="btn-box">
+            <img src="assets/img/ac-ico.svg" class="btn-icone">
+
+            <div class="btn-tag">
+              <span class="btn-detail"><em>Account</em></span>
+              <span class="btn-name"><b>log in</b></span>
+            </div>
+
+          </div>
+
+          <div class="btn-box">
+            <img src="assets/img/45str.svg" class="btn-icone">
+
+            <div class="btn-tag">
+              <span class="btn-detail"><strong>3</strong> iteams</span>
+              <span class="btn-name"><b>Whislist</b></span>
+            </div>
+
+          </div>
+
+          <div class="btn-box">
+            <img src="assets/img/cart-icon.svg" class="btn-icone">
+
+            <div class="btn-tag">
+              <span class="btn-detail"><strong>4</strong> iteams</span>
+              <span class="btn-name"><b>Cart</b></span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="bottom-header">
+        <div class="container">
+          <div class="row align-items-center">
+
+            <div class="menu-desk d-flex justify-content-between align-items-center">
+
+              <div class="d-flex align-items-center">
+                <!-- Category Drawer Toggle Menu Button -->
+                <div class="category-menu-wrapper position-relative me-3">
+                  <a class="menu-icon-btn d-flex align-items-center gap-2" href="#" id="categoryMenuToggle">
+                    <img src="assets/img/menu desk.svg" height="24px">
+                    <span>All Categories</span>
+                    <i class="fa-solid fa-angle-down"></i>
+                  </a>
+
+                  <!-- Category Mega Menu Dropdown -->
+                  <div class="category-mega-dropdown" id="categoryMegaMenu">
+                    <div class="dropdown-column">
+                      <h4>Vegetables & Fruits</h4>
+                      <ul>
+                        <li><a href="#">Fresh Vegetables</a></li>
+                        <li><a href="#">Organic Fruits</a></li>
+                        <li><a href="#">Exotic Herbs & Sprouts</a></li>
+                        <li><a href="#">Seasonal Special</a></li>
+                        <li><a href="#">Cuts & Peeled Veggies</a></li>
+                      </ul>
+                    </div>
+                    <div class="dropdown-column">
+                      <h4>Dairy & Bakery</h4>
+                      <ul>
+                        <li><a href="#">Fresh Milk & Butter</a></li>
+                        <li><a href="#">Artisanal Cheese & Paneer</a></li>
+                        <li><a href="#">Freshly Baked Bread</a></li>
+                        <li><a href="#">Yogurt & Flavored Milk</a></li>
+                        <li><a href="#">Egg & Dairy Desserts</a></li>
+                      </ul>
+                    </div>
+                    <div class="dropdown-column">
+                      <h4>Snacks & Beverages</h4>
+                      <ul>
+                        <li><a href="#">Cold Drinks & Juices</a></li>
+                        <li><a href="#">Chips, Namkeen & Biscuits</a></li>
+                        <li><a href="#">Chocolates & Candies</a></li>
+                        <li><a href="#">Tea & Premium Coffee</a></li>
+                        <li><a href="#">Energy Drinks & Soda</a></li>
+                      </ul>
+                    </div>
+                    <div class="dropdown-column">
+                      <h4>Staples & Spices</h4>
+                      <ul>
+                        <li><a href="#">Rice, Atta & Dals</a></li>
+                        <li><a href="#">Organic Cooking Oil</a></li>
+                        <li><a href="#">Whole Spices & Masala</a></li>
+                        <li><a href="#">Dry Fruits & Seeds</a></li>
+                        <li><a href="#">Sauces & Spreads</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="nav-bar menu-desk-bar d-flex align-items-center m-0 p-0">
+
+                  <li class="nav-item m-0">
+                    <a class="nav-link home active" href="#">HOME</a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">Products</a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">Pages</a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">Blogs</a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a class="nav-link offer" href="#">Offers</a>
+                  </li>
+
+                </ul>
+              </div>
+
+              <!-- Custom Location Dropdown replacing standard <select> tag -->
+              <div class="custom-theme-dropdown position-relative">
+                <button class="custom-dropdown-btn d-flex align-items-center gap-2" type="button" id="locationDropdownBtn">
+                  <i class="fa-solid fa-location-dot text-primary"></i>
+                  <span id="selectedLocationText">Surat</span>
+                  <i class="fa-solid fa-angle-down ms-1"></i>
+                </button>
+                <div class="custom-dropdown-menu" id="locationDropdownMenu">
+                  <div class="custom-dropdown-item active" data-value="Surat"><i class="fa-solid fa-check me-2"></i> Surat</div>
+                  <div class="custom-dropdown-item" data-value="Delhi"><i class="fa-solid fa-check me-2"></i> Delhi</div>
+                  <div class="custom-dropdown-item" data-value="Rajkot"><i class="fa-solid fa-check me-2"></i> Rajkot</div>
+                  <div class="custom-dropdown-item" data-value="Udaipur"><i class="fa-solid fa-check me-2"></i> Udaipur</div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    </div>
+  </header>
+  <!-- header end -->
+
+  <!-- slider section start -->
+  <section class="slider-section">
+    <div class="container">
+      <div class="slider-container">
+        <div class="slider-item active">
+          <div class="slider-content">
+            <p>Flat 30% Off</p>
+            <h2>Explore <span>Organic</span> & Fresh Vegetables</h2>
+            <a href="#">Shop Now</a>
+          </div>
+          <div class="slider-image">
+            <img src="assets/img/hero-1.png" alt="Fresh Vegetables">
+          </div>
+        </div>
+        <div class="slider-item">
+          <div class="slider-content">
+            <p>Special Deal</p>
+            <h2>Get <span>Healthy</span> & Fresh Food</h2>
+            <a href="#">Shop Now</a>
+          </div>
+          <div class="slider-image">
+            <img src="assets/img/hero-2.png" alt="Healthy Food">
+          </div>
+        </div>
+        <div class="slider-item">
+          <div class="slider-content">
+            <p>Limited Time Offer</p>
+            <h2>Buy <span>Fresh</span> & Save More</h2>
+            <a href="#">Shop Now</a>
+          </div>
+          <div class="slider-image">
+            <img src="assets/img/hero-3.png" alt="Save More">
+          </div>
+        </div>
+        <div class="custom-nav">
+          <button class="nav-btn active" data-slide="0"></button>
+          <button class="nav-btn" data-slide="1"></button>
+          <button class="nav-btn" data-slide="2"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- slider section ends -->
+
+  <!-- deal section start -->
+  <section class="deal-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 deal-box">
+          <div class="deal-details">
+            <h2 class="deal-heading">Day Of the <span class="prime-color">deal</span></h2>
+            <p class="deal-tagline">Don't wait. The time will never be just
+              right.</p>
+          </div>
+
+          <div class="deal-timer">
+            <div id="countdown">
+              <span id="days">965</span> days
+              <span id="hours">22</span>:
+              <span id="minutes">30</span>:
+              <span id="seconds">23</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-12 dele-iteams">
+
+          <div class="owl-carousel owl-theme">
+
+            <!-- shop-product 1 -->
+            <div class="item">
+              <div class="deal-card">
+                <div class="card rounded-5 p-2 overflow-hidden">
+
+                  <div class="card-img">
+                    <span class="card-tag">
+                      <span>NEW</span>
+                    </span>
+                    <img src="assets/img/chocolate.jpg" class="card-img-top" alt="...">
+                    <img src="assets/img/chocolate-hover.jpg" class="img-back">
+                    <ul class="card-action">
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-heart"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-eye"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-share-from-square"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-solid fa-cart-shopping"></i> </a></li>
+                    </ul>
+                  </div>
+
+                  <div class="card-body">
+                    <div class="deal-card-title">
+                      <a href="#">chocos</a>
+                      <span class="ratting star">
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-regular fa-star"></i>
+                      </span>
+
+                    </div>
+
+                    <div class="product-name"><a href="#">Mixed Fruits
+                        Chocolates Pack</a>
+
+                    </div>
+
+                    <div class="deal-price">
+                      <div class="inner-price">
+                        <span class="current-price">$25</span>
+                        <span class="old-price">$30</span>
+                      </div>
+                      <div class="product-qty">
+                        <span> 1 pack</span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <!-- shop-product 2-->
+            <div class="item">
+              <div class="deal-card">
+                <div class="card rounded-5 p-2 overflow-hidden">
+
+                  <div class="card-img">
+                    <span class="card-tag">
+                      <span>hot</span>
+                    </span>
+                    <img src="assets/img/apple-juice-.jpg" class="card-img-top" alt="...">
+                    <img src="assets/img/apple-juice-back-2.jpg" class="img-back">
+                    <ul class="card-action">
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-heart"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-eye"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-share-from-square"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-solid fa-cart-shopping"></i> </a></li>
+                    </ul>
+                  </div>
+
+                  <div class="card-body">
+                    <div class="deal-card-title">
+                      <a href="#">juice</a>
+                      <span class="ratting star">
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-regular fa-star"></i>
+                      </span>
+
+                    </div>
+
+                    <div class="product-name"><a href="#">Organic Apple Juice Pack</a>
+
+                    </div>
+
+                    <div class="deal-price">
+                      <div class="inner-price">
+                        <span class="current-price">$15</span>
+                        <span class=" prime-color">1 left</span>
+                      </div>
+                      <div class="product-qty">
+                        <span>100 ml</span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+            <!-- shop-product 3 -->
+            <div class="item">
+              <div class="deal-card">
+                <div class="card rounded-5 p-2 overflow-hidden">
+
+                  <div class="card-img">
+                    <span class="card-tag">
+                      <span></span>
+                    </span>
+                    <img src="assets/img/almonds.jpg" class="card-img-top" alt="...">
+                    <img src="assets/img/almonds-back.jpg" class="img-back">
+                    <ul class="card-action">
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-heart"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-eye"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-share-from-square"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-solid fa-cart-shopping"></i> </a></li>
+                    </ul>
+                  </div>
+
+                  <div class="card-body">
+                    <div class="deal-card-title">
+                      <a href="#">chocos</a>
+                      <span class="ratting star">
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-regular fa-star"></i>
+                      </span>
+
+                    </div>
+
+                    <div class="product-name"><a href="#">Mixed Almond nuts juice Pack</a>
+
+                    </div>
+
+                    <div class="deal-price">
+                      <div class="inner-price">
+                        <span class="current-price">$32</span>
+                        <span class="old-price">$39</span>
+                      </div>
+                      <div class="product-qty">
+                        <span> 250gm</span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+            <!-- shop-product 4 -->
+            <div class="item">
+              <div class="deal-card">
+                <div class="card rounded-5 p-2 overflow-hidden">
+
+                  <div class="card-img">
+                    <span class="card-tag">
+                      <span>sale</span>
+                    </span>
+                    <img src="assets/img/mengo.jpg" class="card-img-top" alt="...">
+                    <img src="assets/img/mengo-back.jpg" class="img-back">
+                    <ul class="card-action">
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-heart"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-eye"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-share-from-square"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-solid fa-cart-shopping"></i> </a></li>
+                    </ul>
+                  </div>
+
+                  <div class="card-body">
+                    <div class="deal-card-title">
+                      <a href="#">Fruits</a>
+                      <span class="ratting star">
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-regular fa-star"></i>
+                      </span>
+
+                    </div>
+
+                    <div class="product-name"><a href="#">Fresh Mango Slice juice</a>
+
+                    </div>
+
+                    <div class="deal-price">
+                      <div class="inner-price">
+                        <span class="current-price">$25</span>
+                        <span class="prime-color">out of stock</span>
+                      </div>
+                      <div class="product-qty">
+                        <span></span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+            <!-- shop-product-5 -->
+            <div class="item">
+              <div class="deal-card">
+                <div class="card rounded-5 p-2 overflow-hidden">
+
+                  <div class="card-img">
+                    <span class="card-tag">
+                      <span>NEW</span>
+                    </span>
+                    <img src="assets/img/chocolate.jpg" class="card-img-top" alt="...">
+                    <img src="assets/img/chocolate-hover.jpg" class="img-back">
+                    <ul class="card-action">
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-heart"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-eye"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-share-from-square"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-solid fa-cart-shopping"></i> </a></li>
+                    </ul>
+                  </div>
+
+                  <div class="card-body">
+                    <div class="deal-card-title">
+                      <a href="#">chocos</a>
+                      <span class="ratting star">
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-regular fa-star"></i>
+                      </span>
+
+                    </div>
+
+                    <div class="product-name"><a href="#">Mixed Fruits
+                        Chocolates Pack</a>
+
+                    </div>
+
+                    <div class="deal-price">
+                      <div class="inner-price">
+                        <span class="current-price">$25</span>
+                        <span class="old-price">$30</span>
+                      </div>
+                      <div class="product-qty">
+                        <span> 1 pack</span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <!-- shop product -6 -->
+            <div class="item">
+              <div class="deal-card">
+                <div class="card rounded-5 p-2 overflow-hidden">
+
+                  <div class="card-img">
+                    <span class="card-tag">
+                      <span>hot</span>
+                    </span>
+                    <img src="assets/img/apple-juice-.jpg" class="card-img-top" alt="...">
+                    <img src="assets/img/apple-juice-back-2.jpg" class="img-back">
+                    <ul class="card-action">
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-heart"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-eye"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-share-from-square"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-solid fa-cart-shopping"></i> </a></li>
+                    </ul>
+                  </div>
+
+                  <div class="card-body">
+                    <div class="deal-card-title">
+                      <a href="#">juice</a>
+                      <span class="ratting star">
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-regular fa-star"></i>
+                      </span>
+
+                    </div>
+
+                    <div class="product-name"><a href="#">Organic Apple Juice Pack</a>
+
+                    </div>
+
+                    <div class="deal-price">
+                      <div class="inner-price">
+                        <span class="current-price">$15</span>
+                        <span class=" prime-color">1 left</span>
+                      </div>
+                      <div class="product-qty">
+                        <span>100 ml</span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+            <!-- shop-product 7 -->
+            <div class="item">
+              <div class="deal-card">
+                <div class="card rounded-5 p-2 overflow-hidden">
+
+                  <div class="card-img">
+                    <span class="card-tag">
+                      <span></span>
+                    </span>
+                    <img src="assets/img/almonds.jpg" class="card-img-top" alt="...">
+                    <img src="assets/img/almonds-back.jpg" class="img-back">
+                    <ul class="card-action">
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-heart"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-eye"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-share-from-square"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-solid fa-cart-shopping"></i> </a></li>
+                    </ul>
+                  </div>
+
+                  <div class="card-body">
+                    <div class="deal-card-title">
+                      <a href="#">chocos</a>
+                      <span class="ratting star">
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-regular fa-star"></i>
+                      </span>
+
+                    </div>
+
+                    <div class="product-name"><a href="#">Mixed Almond nuts juice Pack</a>
+
+                    </div>
+
+                    <div class="deal-price">
+                      <div class="inner-price">
+                        <span class="current-price">$32</span>
+                        <span class="old-price">$39</span>
+                      </div>
+                      <div class="product-qty">
+                        <span> 250gm</span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+            <!-- shop produt-8 -->
+            <div class="item">
+              <div class="deal-card">
+                <div class="card rounded-5 p-2 overflow-hidden">
+
+                  <div class="card-img">
+                    <span class="card-tag">
+                      <span>sale</span>
+                    </span>
+                    <img src="assets/img/mengo.jpg" class="card-img-top" alt="...">
+                    <img src="assets/img/mengo-back.jpg" class="img-back">
+                    <ul class="card-action">
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-heart"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-eye"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-share-from-square"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-solid fa-cart-shopping"></i> </a></li>
+                    </ul>
+                  </div>
+
+                  <div class="card-body">
+                    <div class="deal-card-title">
+                      <a href="#">Fruits</a>
+                      <span class="ratting star">
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-regular fa-star"></i>
+                      </span>
+
+                    </div>
+
+                    <div class="product-name"><a href="#">Fresh Mango Slice juice</a>
+
+                    </div>
+
+                    <div class="deal-price">
+                      <div class="inner-price">
+                        <span class="current-price">$25</span>
+                        <span class="prime-color">out of stock</span>
+                      </div>
+                      <div class="product-qty">
+                        <span></span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <!-- items end -->
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- shop banner section start -->
+
+  <section class="banner-section py-4">
+    <div class="container">
+      <div class="row shop-banner-box g-4">
+
+        <div class="col-12 col-md-6">
+          <div class="shop-banner-card shop-banner-1">
+            <div class="shop-banner-img"><img src="assets/img/one.png" alt="Tasty Snack"></div>
+            <div class="shop-banner-details">
+              <h5>Tasty Snack & Fast food</h5>
+              <p>The flavour of something special</p>
+              <a href="#"> <button class="btn shop-btn"> Shop Now</button></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="shop-banner-card shop-banner-2">
+            <div class="shop-banner-img"><img src="assets/img/two.png" alt="Fresh Fruits"></div>
+            <div class="shop-banner-details">
+              <h5>Fresh Fruits & Vegetables</h5>
+              <p>A healthy meal for every one</p>
+              <a href="#"> <button class="btn shop-btn"> Shop Now</button></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- shop banner section end -->
+
+  <!--middle banner section start -->
+  <section class="middle-banner margin-tb-50">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 banner-box">
+          <div class="banner-inner-box">
+            <span>25% Off</span>
+            <h4>Fresh &amp; Organic vegetables</h4>
+            <button class="banner-btn">Shop Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--middle banner section end -->
+
+
+  <!-- new arrival section start  -->
+  <section class="new-arrival">
+
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="tab">
+            <div class="tab-title">
+              <h3>New <span style="color: rgb(150, 150, 232);">Arrivals</span></h3>
+              <p>Shop online for new arrivals and get free shipping!</p>
+            </div>
+            <div class="tab-btn">
+              <button class="tablinks" onclick="openCity(event, 'all')" id="defaultOpen">
+                <a href="#">all</a>
+              </button>
+              <button class="tablinks" onclick="openCity(event, 'London')">
+                <a href="#">London</a>
+              </button>
+              <button class="tablinks" onclick="openCity(event, 'Paris')">
+                <a href="#">Paris</a>
+              </button>
+              <button class="tablinks" onclick="openCity(event, 'Tokyo')">
+                <a href="#">Tokyo</a>
+              </button>
+            </div>
+
+          </div>
+
+          <div id="all" class="tabcontent">
+
+            <div class="tab-box">
+
+              <div class="deal-card">
+                <div class="card rounded-5 p-2 overflow-hidden">
+
+                  <div class="card-img">
+                    <span class="card-tag">
+                      <span>NEW</span>
+                    </span>
+                    <img src="assets/img/chocolate.jpg" class="card-img-top" alt="...">
+                    <img src="assets/img/chocolate-hover.jpg" class="img-back">
+                    <ul class="card-action">
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-heart"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-eye"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-share-from-square"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-solid fa-cart-shopping"></i> </a></li>
+                    </ul>
+                  </div>
+
+                  <div class="card-body">
+                    <div class="deal-card-title">
+                      <a href="#">chocos</a>
+                      <span class="ratting star">
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-regular fa-star"></i>
+                      </span>
+
+                    </div>
+
+                    <div class="product-name"><a href="#">Mixed Fruits
+                        Chocolates Pack</a>
+
+                    </div>
+
+                    <div class="deal-price">
+                      <div class="inner-price">
+                        <span class="current-price">$25</span>
+                        <span class="old-price">$30</span>
+                      </div>
+                      <div class="product-qty">
+                        <span> 1 pack</span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="deal-card">
+                <div class="card rounded-5 p-2 overflow-hidden">
+
+                  <div class="card-img">
+                    <span class="card-tag">
+                      <span>NEW</span>
+                    </span>
+                    <img src="assets/img/chocolate.jpg" class="card-img-top" alt="...">
+                    <img src="assets/img/chocolate-hover.jpg" class="img-back">
+                    <ul class="card-action">
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-heart"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-eye"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-share-from-square"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-solid fa-cart-shopping"></i> </a></li>
+                    </ul>
+                  </div>
+
+                  <div class="card-body">
+                    <div class="deal-card-title">
+                      <a href="#">chocos</a>
+                      <span class="ratting star">
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-regular fa-star"></i>
+                      </span>
+
+                    </div>
+
+                    <div class="product-name"><a href="#">Mixed Fruits
+                        Chocolates Pack</a>
+
+                    </div>
+
+                    <div class="deal-price">
+                      <div class="inner-price">
+                        <span class="current-price">$25</span>
+                        <span class="old-price">$30</span>
+                      </div>
+                      <div class="product-qty">
+                        <span> 1 pack</span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="deal-card">
+                <div class="card rounded-5 p-2 overflow-hidden">
+
+                  <div class="card-img">
+                    <span class="card-tag">
+                      <span>NEW</span>
+                    </span>
+                    <img src="assets/img/chocolate.jpg" class="card-img-top" alt="...">
+                    <img src="assets/img/chocolate-hover.jpg" class="img-back">
+                    <ul class="card-action">
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-heart"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-eye"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-share-from-square"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-solid fa-cart-shopping"></i> </a></li>
+                    </ul>
+                  </div>
+
+                  <div class="card-body">
+                    <div class="deal-card-title">
+                      <a href="#">chocos</a>
+                      <span class="ratting star">
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-regular fa-star"></i>
+                      </span>
+
+                    </div>
+
+                    <div class="product-name"><a href="#">Mixed Fruits
+                        Chocolates Pack</a>
+
+                    </div>
+
+                    <div class="deal-price">
+                      <div class="inner-price">
+                        <span class="current-price">$25</span>
+                        <span class="old-price">$30</span>
+                      </div>
+                      <div class="product-qty">
+                        <span> 1 pack</span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="deal-card">
+                <div class="card rounded-5 p-2 overflow-hidden">
+
+                  <div class="card-img">
+                    <span class="card-tag">
+                      <span>NEW</span>
+                    </span>
+                    <img src="assets/img/chocolate.jpg" class="card-img-top" alt="...">
+                    <img src="assets/img/chocolate-hover.jpg" class="img-back">
+                    <ul class="card-action">
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-heart"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-eye"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-regular fa-share-from-square"></i></a></li>
+                      <li class="action-btn"><a href="#"><i class="fa-solid fa-cart-shopping"></i> </a></li>
+                    </ul>
+                  </div>
+
+                  <div class="card-body">
+                    <div class="deal-card-title">
+                      <a href="#">chocos</a>
+                      <span class="ratting star">
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-solid fa-star" style="color: #fea99a"></i>
+                        <i class="fa-sharp fa-regular fa-star"></i>
+                      </span>
+
+                    </div>
+
+                    <div class="product-name"><a href="#">Mixed Fruits
+                        Chocolates Pack</a>
+
+                    </div>
+
+                    <div class="deal-price">
+                      <div class="inner-price">
+                        <span class="current-price">$25</span>
+                        <span class="old-price">$30</span>
+                      </div>
+                      <div class="product-qty">
+                        <span> 1 pack</span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+
+
+            </div>
+          </div>
+          <!-- ------------------------ -->
+          <div id="London" class="tabcontent">
+
+          </div>
+          <!-- ------------------------ -->
+          <div id="Paris" class="tabcontent">
+
+          </div>
+          <!-- ------------------------ -->
+          <div id="Tokyo" class="tabcontent">
+
+          </div>
+          <!-- ------------------------ -->
+        </div>
+      </div>
+    </div>
+
+  </section>
+  <!-- service section ends -->
+
+  <!-- testimonials section -->
+  <section class="section-testimonials ">
+
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="bg-testimonials" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+            <img src="assets/img/img-1.png" alt="testimonials-1" class="testimonials-img-1">
+            <img src="assets/img/img-2.png" alt="testimonials-2" class="testimonials-img-2">
+            <img src="assets/img/img-3.png" alt="testimonials-3" class="testimonials-img-3">
+            <img src="assets/img/img-4.png" alt="testimonials-4" class="testimonials-img-4">
+            <img src="assets/img/img-5.png" alt="testimonials-5" class="testimonials-img-5">
+            <img src="assets/img/img-6.png" alt="testimonials-6" class="testimonials-img-6">
+            <div class="inner-banner">
+              <h4>Testimonials</h4>
+            </div>
+            <div class="owl-carousel testimonials-slider owl-loaded owl-drag">
+
+              <div class="item">
+                <div class="bb-testimonials-inner">
+                  <div class="row">
+                    <div class="col-md-4 col-12 d-none-767">
+                      <div class="testimonials-image">
+                        <img src="assets/img/2_2.jpg" alt="testimonials">
+                      </div>
+                    </div>
+                    <div class="col-md-8 col-12">
+                      <div class="testimonials-contact">
+                        <div class="user">
+
+                          <div class="detail">
+                            <h4>Nikki Albart</h4>
+                            <span>(Team Leader)</span>
+                          </div>
+                        </div>
+                        <div class="inner-contact">
+                          <p>"Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto
+                            at sint eligendi possimus perspiciatis asperiores reiciendis hic
+                            amet alias aut quaerat maiores blanditiis."</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+              </div>
+
+
+              <div class="item">
+                <div class="bb-testimonials-inner">
+                  <div class="row">
+                    <div class="col-md-4 col-12 d-none-767">
+                      <div class="testimonials-image">
+                        <img src="assets/img/3_3.jpg" alt="testimonials">
+                      </div>
+                    </div>
+                    <div class="col-md-8 col-12">
+                      <div class="testimonials-contact">
+                        <div class="user">
+
+                          <div class="detail">
+                            <h4>Nikki Albart</h4>
+                            <span>(Team Leader)</span>
+                          </div>
+                        </div>
+                        <div class="inner-contact">
+                          <p>"Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto
+                            at sint eligendi possimus perspiciatis asperiores reiciendis hic
+                            amet alias aut quaerat maiores blanditiis."</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+              </div>
+
+
+              <div class="item">
+                <div class="bb-testimonials-inner">
+                  <div class="row">
+                    <div class="col-md-4 col-12 d-none-767">
+                      <div class="testimonials-image">
+                        <img src="assets/img/1_3.jpg" alt="testimonials">
+                      </div>
+                    </div>
+                    <div class="col-md-8 col-12">
+                      <div class="testimonials-contact">
+                        <div class="user">
+
+                          <div class="detail">
+                            <h4>Nikki Albart</h4>
+                            <span>(Team Leader)</span>
+                          </div>
+                        </div>
+                        <div class="inner-contact">
+                          <p>"Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto
+                            at sint eligendi possimus perspiciatis asperiores reiciendis hic
+                            amet alias aut quaerat maiores blanditiis."</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- testimonials section -->
+
+
+  <!-- blog section start -->
+  <section class="blog-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+
+          <div class=" owl-carousel blog-slider owl-theme">
+
+            <div class="item">
+              <div class="blog-card">
+                <div class="blog-img">
+                  <img src="assets/img/blog-img-1.jpg">
+                </div>
+                <div class="blog-content">
+                  <span>June 30,2024 - organic</span>
+                  <h4><a href="#">Marketing Guide: 5 Steps to Success.</a></h4>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="item">
+              <div class="blog-card">
+                <div class="blog-img">
+                  <img src="assets/img/blog-img-2.jpg">
+                </div>
+                <div class="blog-content">
+                  <span>May 10,2023 - organic</span>
+                  <h4><a href="#">Best way to solve business deal issue.</a></h4>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="item">
+              <div class="blog-card">
+                <div class="blog-img">
+                  <img src="assets/img/blog-img-3.jpg">
+                </div>
+                <div class="blog-content">
+                  <span>June 30,2024 - organic</span>
+                  <h4><a href="#">Business ideas to grow your business.</a></h4>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="item">
+              <div class="blog-card">
+                <div class="blog-img">
+                  <img src="assets/img/blog-img-4.jpg">
+                </div>
+                <div class="blog-content">
+                  <span>Jan 10,2022 - organic</span>
+                  <h4><a href="#">31 customer stats know in 2020.</a></h4>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="insta-box">
+          <div class="insta-title">
+            <h2>#insta</h2>
+          </div>
+          <div class="  owl-carousel owl-theme insta-owl">
+            <div class="item">
+              <div class="img-container">
+                <img src="assets/img/insta-1.jpg" alt="Nature">
+                <div class="overlay">
+                  <i class="fab fa-instagram"></i>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="img-container">
+                <img src="assets/img/insta-2.jpg" alt="City">
+                <div class="overlay">
+                  <i class="fab fa-instagram"></i>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="img-container">
+                <img src="assets/img/insta-3.jpg" alt="Mountain">
+                <div class="overlay">
+                  <i class="fab fa-instagram"></i>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="img-container">
+                <img src="assets/img/insta-4.jpg" alt="Beach">
+                <div class="overlay">
+                  <i class="fab fa-instagram"></i>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="img-container">
+                <img src="assets/img/insta-5.jpg" alt="Forest">
+                <div class="overlay">
+                  <i class="fab fa-instagram"></i>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="img-container">
+                <img src="assets/img/insta-6.jpg" alt="Desert">
+                <div class="overlay">
+                  <i class="fab fa-instagram"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- blog section ends -->
+
+  <section>
+
+
+  </section>
+
+
+  <!-- Brands Directory section -->
+  <section class="brands  ">
+    <div class="container">
+      <div class="row">
+        <div class="brand-title">
+          <h4>brands company</h4>
+        </div>
+
+        <div class=" row brands-box">
+          <div class="col-6">
+            <div class="brands-list">
+              <ul class="brand-items">
+                <li><span>Jewellery :</span></li>
+                <li><a href="#">Necklace</a></li>
+                <li><a href="#">Earrings</a></li>
+                <li><a href="#">Couple Rings</a></li>
+                <li><a href="#">Pendants</a></li>
+                <li><a href="#">Crystal</a></li>
+                <li><a href="#">Bangles</a></li>
+                <li><a href="#">Bracelets</a></li>
+                <li><a href="#">Nose Pin</a></li>
+                <li><a href="#">Chain</a></li>
+                <li><a href="#">Earrings</a></li>
+                <li><a href="#">Couple Rings</a></li>
+              </ul>
+
+              <ul class="brand-items">
+                <li><span>Footwear :</span></li>
+                <li><a href="#">Sport</a></li>
+                <li><a href="#">Formal</a></li>
+                <li><a href="#">Boots</a></li>
+                <li><a href="#">Casual</a></li>
+                <li><a href="#">Cowboy Shoes</a></li>
+                <li><a href="#">Safety Shoes</a></li>
+                <li><a href="#">Party Wear Shoes</a></li>
+                <li><a href="#">Branded</a></li>
+                <li><a href="#">First Copy</a></li>
+                <li><a href="#">Long Shoes</a></li>
+              </ul>
+
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="brands-list">
+              <ul class="brand-items">
+                <li><span>Fashion :</span></li>
+                <li><a href="#">T-Shirt</a></li>
+                <li><a href="#">Short & Jeans</a></li>
+                <li><a href="#">Jacket</a></li>
+                <li><a href="#">Dress & Frock</a></li>
+                <li><a href="#">Inner Wear</a></li>
+                <li><a href="#">Hosiery</a></li>
+              </ul>
+
+
+              <ul class="brand-items">
+                <li><span>Cosmetics </span></li>
+                <li><a href="#">Shampoo</a></li>
+                <li><a href="#">Body Wash</a></li>
+                <li><a href="#">Face Wash</a></li>
+                <li><a href="#">Makeup Kit</a></li>
+                <li><a href="#">Liner</a></li>
+                <li><a href="#">Lipstick</a></li>
+                <li><a href="#">Perfume</a></li>
+                <li><a href="#">Body Shop</a></li>
+                <li><a href="#">Scrub</a></li>
+                <li><a href="#">Hair Gel</a></li>
+                <li><a href="#">Hair Colors</a></li>
+                <li><a href="#">Hair Dye</a></li>
+                <li><a href="#">Sunscreen</a></li>
+                <li><a href="#">Skin Lotion</a></li>
+                <li><a href="#">Liner</a></li>
+                <li><a href="#">Lipstick</a></li>
+              </ul>
+            </div>
+
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- footer start -->
+  <footer class="footer mt-2">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="footer-logo">
+            <img src="assets/img/logo.png" alt="BlueBerry Logo">
+          </div>
+          <p class="footer-tagline">BlueBerry is
+            the biggest market of grocery products. Get your daily needs
+            from our store.</p>
+          <div class="d-flex mt-3">
+            <a href="#" class="app-link"><img src="assets/img/android.png"></a>
+            <a href="#" class="app-link"><img src="assets/img/apple.png"></a>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <h6>Category</h6>
+          <ul class="list-unstyled">
+            <li><a href="#">Dairy & Milk</a></li>
+            <li><a href="#">Snack & Spice</a></li>
+            <li><a href="#">Fast Food</a></li>
+            <li><a href="#">Juice & Drinks</a></li>
+            <li><a href="#">Bakery</a></li>
+            <li><a href="#">Seafood</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2">
+          <h6>Company</h6>
+          <ul class="list-unstyled">
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Delivery</a></li>
+            <li><a href="#">Legal Notice</a></li>
+            <li><a href="#">Terms & conditions</a></li>
+            <li><a href="#">Secure payment</a></li>
+            <li><a href="#">Contact us</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2">
+          <h6>Account</h6>
+          <ul class="list-unstyled">
+            <li><a href="#">Sign In</a></li>
+            <li><a href="#">View Cart</a></li>
+            <li><a href="#">Return Policy</a></li>
+            <li><a href="#">Become a Vendor</a></li>
+            <li><a href="#">Affiliate Program</a></li>
+            <li><a href="#">Payments</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2">
+          <h6>Contact</h6>
+          <p><i class="fa-solid fa-location-pin "></i> 971 Lajamni,
+            Motavarachha, Surat, Gujarat, Bharat 394101</p>
+          <p><i class="fa-brands fa-whatsapp"></i> +00 9876543210</p>
+          <p><i class="fa-regular fa-envelope"></i> example@email.com</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom mt-4">
+        <p>© 2024 <a class="prime-color" href="#">BlueBerry</a>. All rights
+          reserved.</p>
+        <img src="assets/img/payment.png " height="30px" alt="Payment Methods">
+      </div>
+    </div>
+  </footer>
+  <!-- footer end  -->
+
+  <!-- jQuery (necessary for Owl Carousel) -->
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <!-- Owl Carousel JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+</body>
+
+</html>

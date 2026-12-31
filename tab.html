@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        a {
+            all: unset;
+        }
+
+        .tab {
+            display: flex;
+            overflow: hidden;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tab button {
+            background-color: inherit;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 14px 16px;
+            transition: 0.3s;
+            font-size: 17px;
+        }
+
+        .tablinks a {
+            text-decoration: none;
+            padding-right: 20px;
+        }
+
+        .tab button:hover a {
+            color: rgb(194, 157, 245);
+        }
+
+        .tab button.active {
+            color: rgb(150, 150, 232);
+        }
+
+        .tab button:not(:last-child)::after {
+            content: "    /    ";
+        }
+
+        .tabcontent {
+            display: none;
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+            border-top: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="tab">
+                    <div class="tab-title">
+                        <h3>New <span style="color: rgb(150, 150, 232);">Arrivals</span></h3>
+                        <p>Shop online for new arrivals and get free shipping!</p>
+                    </div>
+
+                    <div class="tab-btn">
+                        <button class="tablinks" onclick="openCity(event, 'all')" id="defaultOpen">
+                            <a href="#">all</a>
+                        </button>
+                        <button class="tablinks" onclick="openCity(event, 'London')">
+                            <a href="#">London</a>
+                        </button>
+                        <button class="tablinks" onclick="openCity(event, 'Paris')">
+                            <a href="#">Paris</a>
+                        </button>
+                        <button class="tablinks" onclick="openCity(event, 'Tokyo')">
+                            <a href="#">Tokyo</a>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div id="all" class="tabcontent">
+                    <h3>All Products</h3>
+                    <p>Here are all the products.</p>
+                </div>
+
+                <div id="London" class="tabcontent">
+                    <h3>London</h3>
+                    <p>London is the capital city of England.</p>
+                </div>
+
+                <div id="Paris" class="tabcontent">
+                    <h3>Paris</h3>
+                    <p>Paris is the capital of France.</p>
+                </div>
+
+                <div id="Tokyo" class="tabcontent">
+                    <h3>Tokyo</h3>
+                    <p>Tokyo is the capital of Japan.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openCity(evt, cityName) {
+            evt.preventDefault(); // Prevent the default anchor click behavior
+
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tablinks");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(cityName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        // Automatically open the "all" tab when the page loads
+        window.onload = function () {
+            document.getElementById("defaultOpen").click();
+        };
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+</body>
+
+</html>
